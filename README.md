@@ -26,7 +26,11 @@ Este repositorio también sirve de copia de respaldo por si los originales dejan
 
 ### Cambios hechos aquí
 Los dos modelos se pasaron de fp32 a fp16 con `onnxconverter-common` (entradas y salidas en float). Diferencia medida
-contra el original: −69 dB (no se oye). Nada más fue modificado.
+contra el original: −69 dB (no se oye).
+
+En el motor, a `libonnxruntime4j_jni.so` se le agregó su nombre interno (DT_SONAME) con `patchelf --set-soname
+libonnxruntime4j_jni.so`: el original no lo trae, y sin él Android no puede reconocerla cuando la app la carga desde su
+carpeta. El código no cambia. Nada más fue modificado.
 
 Parámetros para usarlos (de `model_data` de UVR):
 - Voc_FT: n_fft 7680, hop 1024, dim_f 3072, dim_t 256, compensación 1.021
