@@ -1,7 +1,8 @@
 # vaca-modelos 🐄🎤
 
 Archivos del **Separador de voz** de *Lofi Vacas Espaciales* (MozziHeavens). La app no los trae adentro para no pesar
-de más: los baja de aquí la primera vez que se abre el Separador y comprueba su huella (`SHA256SUMS`) antes de usarlos.
+de más: la primera vez que se usa el Separador baja de aquí el motor (solo el de tu teléfono) y el modelo que le toca,
+y comprueba su huella (`SHA256SUMS`) antes de usarlos. Desde el Separador se pueden borrar.
 Este repositorio también sirve de copia de respaldo por si los originales dejan de estar disponibles.
 
 ## Qué hay
@@ -10,7 +11,9 @@ Este repositorio también sirve de copia de respaldo por si los originales dejan
 |---|---|---|
 | `modelos/voc_ft_fp16.onnx` | UVR-MDX-NET-Voc_FT, convertido a media precisión (fp16) | 33 MB |
 | `modelos/uvr_9482_fp16.onnx` | UVR_MDXNET_9482, convertido a fp16 (para teléfonos con poca RAM) | 15 MB |
-| `motor/onnxruntime-android-1.27.0-arm.aar` | Respaldo del motor ONNX Runtime 1.27.0 para Android, solo ARM. **La app lo trae adentro**: esta copia es solo de respaldo | 20 MB |
+| `motor/arm64-v8a.zip` | Motor ONNX Runtime 1.27.0 para teléfonos de 64 bits (`libonnxruntime.so` + `libonnxruntime4j_jni.so`) | 10 MB |
+| `motor/armeabi-v7a.zip` | El mismo motor para teléfonos de 32 bits | 9 MB |
+| `motor/onnxruntime-android-1.27.0-arm.aar` | El AAR original (sin x86), de respaldo; de acá salen los dos zip | 20 MB |
 
 ## Créditos
 
